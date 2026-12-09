@@ -1,0 +1,733 @@
+/* src/website/sections/TryDemoSection.css
+   JeevaAI "Quantum Core" Aesthetic */
+
+.ravan-site .tdm {
+    --bg: #030407;
+    --text: #ffffff;
+    --text-mid: #a0aabf;
+    --text-dim: #5e6a82;
+    --text-muted: #1e2432;
+    --accent: #00e5ff;
+    --accent-glow: rgba(0, 229, 255, 0.4);
+    --card-bg: rgba(10, 14, 23, 0.6);
+    --card-border: rgba(0, 229, 255, 0.2);
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 64px 0 72px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* WebGL Quantum background */
+
+.ravan-site .tdm-quantum-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+
+/* Vignette */
+
+.ravan-site .tdm::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 10%, rgba(3, 4, 7, 0.95) 80%);
+}
+
+
+/* ---------- reveal on scroll ---------- */
+
+.ravan-site .tdm-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ravan-site .tdm-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ravan-site .tdm-cards .tdm-slot:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+
+/* ---------- Typography ---------- */
+
+.ravan-site .tdm-eyebrow {
+    margin: 0 0 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.ravan-site .tdm-h {
+    margin: 0 0 24px;
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: var(--text);
+    max-width: none;
+}
+
+.ravan-site .tdm-h em {
+    font-style: italic;
+    color: var(--accent);
+    text-shadow: 0 0 30px var(--accent-glow);
+}
+
+.ravan-site .tdm-sub {
+    margin: 0 auto 72px;
+    max-width: 480px;
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text-mid);
+}
+
+
+/* ---------- Card Pair ---------- */
+
+.ravan-site .tdm-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.ravan-site .tdm-slot {
+    flex: 0 1 440px;
+    width: 440px;
+    max-width: 94vw;
+}
+
+
+/* ---------- Card ---------- */
+
+.ravan-site .tdm-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    border: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.ravan-site .tdm-card.connected {
+    border-color: rgba(0, 229, 255, 0.5);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 80px rgba(0, 229, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+
+/* Ambient Card Glow */
+
+.ravan-site .tdm-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.08) 0%, transparent 60%);
+    z-index: -1;
+    opacity: 0.5;
+    transition: opacity 0.5s ease;
+}
+
+.ravan-site .tdm-card.connected::before {
+    opacity: 1;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.2) 0%, transparent 60%);
+}
+
+.ravan-site .tdm-version {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.ravan-site .tdm-timer {
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ravan-site .tdm-timer.visible {
+    opacity: 1;
+}
+
+.ravan-site .tdm-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ravan-site .tdm-card.connected .tdm-stage {
+    transform: translateY(-24px);
+}
+
+
+/* ---------- The Orb ---------- */
+
+.ravan-site .tdm-tap {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+}
+
+.ravan-site .tdm-tap:disabled {
+    cursor: progress;
+}
+
+.ravan-site .tdm-tap:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 12px;
+}
+
+.ravan-site .tdm-orb {
+    position: relative;
+    display: block;
+    width: 240px;
+    height: 240px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ravan-site .tdm-tap:hover .tdm-orb {
+    transform: scale(1.03);
+}
+
+.ravan-site .tdm-tap:active .tdm-orb {
+    transform: scale(0.98);
+}
+
+
+/* Energy Glow */
+
+.ravan-site .tdm-orb-glow {
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 60%);
+    z-index: 0;
+    animation: tdm-glow-breathe 5s ease-in-out infinite;
+}
+
+.ravan-site .tdm-card.connected .tdm-orb-glow {
+    animation: tdm-glow-breathe-active 2s ease-in-out infinite;
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.35) 0%, transparent 60%);
+}
+
+
+/* Core (holds the water droplet SVG) */
+
+.ravan-site .tdm-core {
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+    background: #02070d;
+}
+
+
+/* 3D Glass Shell */
+
+.ravan-site .tdm-shell {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 70%);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    box-shadow: inset 0 0 40px rgba(0, 229, 255, 0.2), inset -10px -10px 30px rgba(0, 0, 0, 0.5), 0 0 60px rgba(0, 229, 255, 0.2), 0 0 120px rgba(0, 229, 255, 0.1);
+    z-index: 2;
+    pointer-events: none;
+    transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+.ravan-site .tdm-card.connected .tdm-shell {
+    border-color: rgba(0, 229, 255, 0.6);
+    box-shadow: inset 0 0 50px rgba(0, 229, 255, 0.3), inset -10px -10px 30px rgba(0, 0, 0, 0.5), 0 0 80px rgba(0, 229, 255, 0.4), 0 0 150px rgba(0, 229, 255, 0.2);
+}
+
+
+/* Connecting Spinner */
+
+.ravan-site .tdm-loading {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--accent);
+    border-right-color: rgba(0, 229, 255, 0.3);
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ravan-site .tdm-loading.active {
+    opacity: 1;
+    animation: tdm-spin 0.8s linear infinite;
+}
+
+
+/* Audio Ring */
+
+.ravan-site .tdm-audio-ring {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ravan-site .tdm-audio-ring.active {
+    opacity: 1;
+}
+
+.ravan-site .tdm-audio-ring canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ---------- Core image + video (original colors, no tint) ---------- */
+
+.ravan-site .tdm-core-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: opacity 0.6s ease;
+}
+
+.ravan-site .tdm-card.vid .tdm-core-img {
+    opacity: 0;
+}
+
+.ravan-site .tdm-video {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.ravan-site .tdm-video.active {
+    opacity: 1;
+}
+
+.ravan-site .tdm-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ---------- Text under orb ---------- */
+
+.ravan-site .tdm-tap-text {
+    margin: 40px 0 0;
+    font-family: var(--mono);
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 5px;
+    color: var(--text);
+    text-transform: lowercase;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.ravan-site .tdm-tagline {
+    margin: 12px 0 0;
+    max-width: 30em;
+    min-height: 42px;
+    /* reserves 2 lines so both cards stay aligned */
+    padding: 0 24px;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    transition: opacity 0.4s ease;
+}
+
+.ravan-site .tdm-tagline.hide {
+    opacity: 0;
+}
+
+.ravan-site .tdm-tagline.err {
+    color: #ff4b4b;
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------- Live Bits ---------- */
+
+.ravan-site .tdm-info {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 72px;
+    z-index: 11;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text-dim);
+}
+
+.ravan-site .tdm-line {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--text-mid);
+    animation: tdm-fade 0.4s both;
+}
+
+.ravan-site .tdm-line b {
+    margin-right: 10px;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.ravan-site .tdm-line.you b {
+    color: #fff;
+}
+
+.ravan-site .tdm-hint {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+}
+
+.ravan-site .tdm-blink {
+    animation: tdm-pulse-opacity 1.6s ease-in-out infinite;
+}
+
+.ravan-site .tdm-snd {
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1px solid var(--card-border);
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ravan-site .tdm-snd:hover {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.ravan-site .tdm-controls {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+    z-index: 11;
+}
+
+.ravan-site .tdm-controls.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ravan-site .tdm-mute {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ravan-site .tdm-mute:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text);
+}
+
+.ravan-site .tdm-mute.muted {
+    background: rgba(229, 57, 53, 0.2);
+    border-color: rgba(229, 57, 53, 0.5);
+    color: #ff4b4b;
+}
+
+.ravan-site .tdm-end {
+    padding: 10px 28px;
+    border-radius: 24px;
+    background: rgba(229, 57, 53, 0.15);
+    border: 1px solid rgba(229, 57, 53, 0.3);
+    color: #ff4b4b;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.ravan-site .tdm-end:hover {
+    background: rgba(229, 57, 53, 0.25);
+    box-shadow: 0 0 20px rgba(229, 57, 53, 0.2);
+}
+
+.ravan-site .tdm-live {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ravan-site .tdm-live.visible {
+    opacity: 1;
+}
+
+.ravan-site .tdm-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: tdm-live-pulse 1.5s ease-in-out infinite;
+}
+
+.ravan-site .tdm-cta {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    right: 0;
+    z-index: 11;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* ---------- Keyframes ---------- */
+
+@keyframes tdm-glow-breathe {
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes tdm-glow-breathe-active {
+    0%,
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes tdm-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes tdm-live-pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 10px var(--accent);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+        box-shadow: 0 0 4px var(--accent);
+    }
+}
+
+@keyframes tdm-fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes tdm-pulse-opacity {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes tdm-drop-float {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.02);
+    }
+}
+
+@keyframes tdm-drop-talk {
+    0%,
+    100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.07, 0.96);
+    }
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+    .ravan-site .tdm {
+        padding: 52px 0 64px;
+    }
+    .ravan-site .tdm-sub {
+        margin-bottom: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ravan-site .tdm-slot {
+        width: 100%;
+        flex-basis: 100%;
+    }
+    .ravan-site .tdm-card {
+        aspect-ratio: auto;
+        min-height: 500px;
+    }
+    .ravan-site .tdm-orb {
+        width: 200px;
+        height: 200px;
+    }
+    .ravan-site .tdm-tagline {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ravan-site .tdm *,
+    .ravan-site .tdm *::before,
+    .ravan-site .tdm *::after {
+        animation: none !important;
+    }
+    .ravan-site .tdm-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

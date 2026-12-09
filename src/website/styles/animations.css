@@ -1,0 +1,142 @@
+/* JeevaAI website – animations (scoped to .ravan-site) */
+
+@keyframes rv-fl {
+    50% {
+        transform: translateY(-12px)
+    }
+}
+
+.ravan-site .in {
+    animation: rv-up .9s cubic-bezier(.2, .7, .2, 1) both
+}
+
+.ravan-site .in:nth-child(2) {
+    animation-delay: .12s
+}
+
+.ravan-site .in:nth-child(3) {
+    animation-delay: .24s
+}
+
+.ravan-site .in:nth-child(4) {
+    animation-delay: .36s
+}
+
+@keyframes rv-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px)
+    }
+}
+
+@keyframes rv-pl {
+    70% {
+        box-shadow: 0 0 0 10px transparent
+    }
+}
+
+.ravan-site .bars {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    height: 44px;
+    margin-top: 20px
+}
+
+.ravan-site .bars i {
+    flex: 1;
+    background: linear-gradient(var(--c), var(--e));
+    border-radius: 3px;
+    animation: rv-bq 1.2s ease-in-out infinite
+}
+
+@keyframes rv-bq {
+    50% {
+        height: 20%
+    }
+}
+
+.ravan-site .bars i {
+    height: 100%
+}
+
+@keyframes rv-pl2 {
+    50% {
+        transform: translate(-50%, -50%) scale(1.25)
+    }
+}
+
+@keyframes rv-au {
+    50% {
+        transform: translate(-90px, 70px) scale(1.3)
+    }
+}
+
+@keyframes rv-ph {
+    50% {
+        transform: translateY(-18px) translateZ(120px) rotateY(-4deg)
+    }
+}
+
+.ravan-site .pg {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 0;
+    height: 3px;
+    width: 0;
+    z-index: 70;
+    background: linear-gradient(90deg, var(--c), var(--e))
+}
+
+.ravan-site .mq {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    padding: 18px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)
+}
+
+.ravan-site .mt {
+    display: flex;
+    gap: 44px;
+    width: max-content;
+    animation: rv-mq 38s linear infinite
+}
+
+.ravan-site .mt span {
+    font: 700 20px var(--h);
+    color: var(--mut);
+    white-space: nowrap
+}
+
+.ravan-site .mt span:nth-child(3n) {
+    color: var(--c)
+}
+
+@keyframes rv-mq {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+.ravan-site .dr {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: rv-dw 3.2s ease-in-out infinite alternate
+}
+
+@keyframes rv-dw {
+    to {
+        stroke-dashoffset: 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ravan-site * {
+        animation: none!important;
+        transition: none!important
+    }
+    .ravan-site .rv {
+        opacity: 1;
+        transform: none
+    }
+}

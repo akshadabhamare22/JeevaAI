@@ -1,0 +1,183 @@
+/* JeevaAI website – responsive (scoped to .ravan-site)
+
+@media(max-width:900px) {
+    .ravan-site .ig,
+    .ravan-site .fg {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media(max-width:560px) {
+    .ravan-site .ig,
+    .ravan-site .fg {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:900px) {
+    .ravan-site .phone {
+        display: none
+    }
+    .ravan-site .dg {
+        grid-template-columns: 1fr
+    }
+    .ravan-site .dg aside {
+        display: none
+    }
+    .ravan-site .dash {
+        transform: none!important
+    }
+}
+
+@media(max-width:900px) {
+    .ravan-site .hero .w,
+    .ravan-site .demo,
+    .ravan-site .globe,
+    .ravan-site .tp {
+        grid-template-columns: 1fr
+    }
+    .ravan-site .bento {
+        grid-template-columns: 1fr 1fr
+    }
+    .ravan-site .s2,
+    .ravan-site .s3,
+    .ravan-site .s4 {
+        grid-column: span 2
+    }
+    .ravan-site .steps {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 36px
+    }
+    .ravan-site .steps::before,
+    .ravan-site .steps::after {
+        display: none
+    }
+    .ravan-site nav a.l {
+        display: none
+    }
+    .ravan-site section {
+        padding: 76px 0
+    }
+    .ravan-site .chip {
+        display: none
+    }
+}
+
+@media(max-width:899px) {
+    .ravan-site .nav-burger {
+        display: inline-flex
+    }
+}
+
+@media(min-width:900px) {
+    .ravan-site .mm {
+        display: none
+    }
+}
+
+@media(max-width:420px) {
+    .ravan-site .nav-cta {
+        display: none
+    }
+}
+
+@media(max-width:899px) {
+    .ravan-site .nav-login {
+        display: none
+    }
+} */
+
+
+
+
+
+
+
+/* JeevaAI website – responsive (scoped to .ravan-site) */
+
+@media(max-width:900px) {
+    .ravan-site .ig,
+    .ravan-site .fg {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media(max-width:560px) {
+    .ravan-site .ig,
+    .ravan-site .fg {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:900px) {
+    .ravan-site .phone {
+        display: none
+    }
+    .ravan-site .dg {
+        grid-template-columns: 1fr
+    }
+    .ravan-site .dg aside {
+        display: none
+    }
+    .ravan-site .dash {
+        transform: none!important
+    }
+}
+
+@media(max-width:900px) {
+    .ravan-site .hero .w,
+    .ravan-site .demo,
+    .ravan-site .globe,
+    .ravan-site .tp {
+        grid-template-columns: 1fr
+    }
+    .ravan-site .bento {
+        grid-template-columns: 1fr 1fr
+    }
+    .ravan-site .s2,
+    .ravan-site .s3,
+    .ravan-site .s4 {
+        grid-column: span 2
+    }
+    .ravan-site .steps {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 36px
+    }
+    .ravan-site .steps::before,
+    .ravan-site .steps::after {
+        display: none
+    }
+    .ravan-site nav a.l {
+        display: none
+    }
+    .ravan-site section {
+        padding: 44px 0
+    }
+    .ravan-site .chip {
+        display: none
+    }
+}
+
+@media(max-width:899px) {
+    .ravan-site .nav-burger {
+        display: inline-flex
+    }
+}
+
+@media(min-width:900px) {
+    .ravan-site .mm {
+        display: none
+    }
+}
+
+@media(max-width:420px) {
+    .ravan-site .nav-cta {
+        display: none
+    }
+}
+
+@media(max-width:899px) {
+    .ravan-site .nav-login {
+        display: none
+    }
+}

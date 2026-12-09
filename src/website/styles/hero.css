@@ -1,0 +1,204 @@
+/* JeevaAI website – hero (scoped to .ravan-site)
+
+.ravan-site .hero {
+    padding: 70px 0 90px;
+    position: relative;
+    overflow: hidden
+}
+
+.ravan-site .hero .w {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 30px;
+    align-items: center
+}
+
+.ravan-site .hero h1 {
+    font-size: clamp(44px, 6.4vw, 84px);
+    font-weight: 800
+}
+
+.ravan-site .hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, var(--c), var(--e));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.ravan-site .hero p.lead {
+    font-size: 20px
+}
+
+.ravan-site .cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 34px;
+    flex-wrap: wrap
+}
+
+.ravan-site .stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 54px;
+    flex-wrap: wrap
+}
+
+.ravan-site .stats b {
+    font: 800 38px var(--h);
+    display: block
+}
+
+.ravan-site .stats small {
+    color: var(--mut);
+    font-size: 14px
+}
+
+.ravan-site .orb {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 560px;
+    width: 100%;
+    margin: auto
+}
+
+.ravan-site .orb canvas {
+    width: 100%;
+    height: 100%
+}
+
+.ravan-site .chip {
+    position: absolute;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    animation: rv-fl 6s ease-in-out infinite
+}
+
+.ravan-site .chip b {
+    color: var(--c)
+}
+
+.ravan-site .hero::before {
+    content: "";
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    right: -140px;
+    top: -140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow), transparent 65%);
+    animation: rv-au 9s ease-in-out infinite
+}
+
+.ravan-site .hero .w {
+    position: relative
+} */
+
+
+
+
+
+
+/* JeevaAI website – hero (scoped to .ravan-site) */
+
+.ravan-site .hero {
+    padding: 70px 0 56px;
+    position: relative;
+    overflow: hidden
+}
+
+.ravan-site .hero .w {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 30px;
+    align-items: center
+}
+
+.ravan-site .hero h1 {
+    font-size: clamp(44px, 6.4vw, 84px);
+    font-weight: 800
+}
+
+.ravan-site .hero h1 span {
+    display: block;
+    background: linear-gradient(90deg, var(--c), var(--e));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.ravan-site .hero p.lead {
+    font-size: 20px
+}
+
+.ravan-site .cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 34px;
+    flex-wrap: wrap
+}
+
+.ravan-site .stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 54px;
+    flex-wrap: wrap
+}
+
+.ravan-site .stats b {
+    font: 800 38px var(--h);
+    display: block
+}
+
+.ravan-site .stats small {
+    color: var(--mut);
+    font-size: 14px
+}
+
+.ravan-site .orb {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 560px;
+    width: 100%;
+    margin: auto
+}
+
+.ravan-site .orb canvas {
+    width: 100%;
+    height: 100%
+}
+
+.ravan-site .chip {
+    position: absolute;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    animation: rv-fl 6s ease-in-out infinite
+}
+
+.ravan-site .chip b {
+    color: var(--c)
+}
+
+.ravan-site .hero::before {
+    content: "";
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    right: -140px;
+    top: -140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow), transparent 65%);
+    animation: rv-au 9s ease-in-out infinite
+}
+
+.ravan-site .hero .w {
+    position: relative
+}

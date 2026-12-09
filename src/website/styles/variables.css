@@ -1,0 +1,27 @@
+/* JeevaAI website – design tokens. Scoped to the .ravan-site wrapper so the app's own styles are untouched.
+   Dark/light follows the app's theme: html.dark (set by main.jsx / the theme toggle). */
+
+.ravan-site {
+    --bg: #f5f5f7;
+    --fg: #0b0d12;
+    --mut: #566070;
+    --card: #fff;
+    --line: rgba(0, 0, 0, .1);
+    --c: #0891b2;
+    --e: #e8530f;
+    --glow: rgba(8, 145, 178, .14);
+    --h: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --b: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    box-sizing: border-box
+}
+
+.dark .ravan-site {
+    --bg: #07080b;
+    --fg: #eef2f6;
+    --mut: #8a94a3;
+    --card: #0d1015;
+    --line: rgba(255, 255, 255, .09);
+    --c: #22d3ee;
+    --e: #ff6a2b;
+    --glow: rgba(34, 211, 238, .13)
+}

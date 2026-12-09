@@ -1,0 +1,81 @@
+/* JeevaAI website – navbar (scoped to .ravan-site) */
+
+.ravan-site nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--line)
+}
+
+.ravan-site nav .w {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 64px
+}
+
+.ravan-site .logo {
+    font: 800 22px var(--h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto
+}
+
+.ravan-site .logo .logo-drop {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.35))
+}
+
+.ravan-site nav a.l {
+    font-size: 15px;
+    color: var(--mut)
+}
+
+.ravan-site nav a.l:hover {
+    color: var(--fg)
+}
+
+.ravan-site #tg {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center
+}
+
+.ravan-site .mm {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    animation: rv-up .35s both
+}
+
+.ravan-site .mm a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--mut);
+    font-weight: 500
+}
+
+.ravan-site .nav-burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center
+}
+
+.ravan-site .nav-login {
+    font-weight: 500
+}

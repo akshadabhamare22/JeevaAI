@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TAILWIND v4 — CLASS-BASED DARK MODE
+   ============================================================ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   MEDIA ELEMENTS RESET
+   ============================================================ */
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+    vertical-align: middle;
+    display: block;
+}
+
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: #f5f5f7;
+    color-scheme: light;
+    overflow-x: hidden;
+}
+
+html.dark {
+    background-color: #09090B;
+    color-scheme: dark;
+}
+
+
+/* ============================================================
+   SMOOTH COLOR TRANSITIONS
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, fill 0.25s ease, stroke 0.25s ease;
+}
+
+
+/* ============================================================
+   DISABLE TRANSITIONS DURING THEME SWAP
+   ============================================================ */
+
+html.no-transition,
+html.no-transition *,
+html.no-transition *::before,
+html.no-transition *::after {
+    transition: none !important;
+}
+
+
+/* ============================================================
+   THEME RIPPLE — EXPANDING CIRCLE
+   ============================================================ */
+
+.theme-ripple {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.theme-ripple::before {
+    content: "";
+    position: absolute;
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+    width: 0;
+    height: 0;
+    border-radius: 9999px;
+    transform: translate(-50%, -50%);
+    background: var( --ripple-color, #09090B);
+    animation: ripple-expand 500ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+    will-change: width, height;
+}
+
+@keyframes ripple-expand {
+    0% {
+        width: 0;
+        height: 0;
+    }
+    100% {
+        width: 250vmax;
+        height: 250vmax;
+    }
+}
+
+
+/* ============================================================
+   THEME RIPPLE FADE
+   ============================================================ */
+
+.theme-ripple.fade-out::before {
+    animation: ripple-expand 500ms cubic-bezier(0.4, 0, 0.6, 1) forwards, ripple-fade 300ms ease-out 500ms forwards;
+}
+
+@keyframes ripple-fade {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* ============================================================
+   SIDEBAR SCROLLBAR — HIDDEN BUT SCROLLABLE
+   ============================================================ */
+
+.sidebar-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+
+/* ============================================================
+   PIXEL GRID REVEAL
+   ============================================================ */
+
+.theme-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    overflow: hidden;
+}
+
+.theme-grid span {
+    background: var( --grid-color, #09090B);
+    opacity: 0;
+    transform: scale(0);
+    animation: grid-pop 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 12ms);
+}
+
+@keyframes grid-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ============================================================
+   GLOBE — SMOOTH RENDERING
+   ============================================================ */
+
+canvas {
+    outline: none;
+}
+
+canvas:focus {
+    outline: none;
+}
+
+
+/* ============================================================
+   GLOBE LOADING SHIMMER
+   ============================================================ */
+
+.globe-loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.globe-loading::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient( 90deg, transparent, rgba(34, 211, 238, 0.08), transparent);
+    transform: translateX(-100%);
+    animation: globe-shimmer 1.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes globe-shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* ============================================================
+   GLOBAL REACH CARD GLOW
+   ============================================================ */
+
+@keyframes soft-cyan-pulse {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(1.08);
+    }
+}
+
+
+/* ============================================================
+   LIVE DOT PULSE
+   ============================================================ */
+
+@keyframes live-dot-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.8);
+        opacity: 0.35;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   REDUCE MOTION — ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
