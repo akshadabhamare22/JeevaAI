@@ -9634,14 +9634,14 @@ export default function Dashboard() {
               <LayoutDashboard size={14} className="text-cyan-500" />
               Overview
             </button>
-
+{/* 
             <button
               onClick={() => navigate("/analytics")}
               className="flex items-center gap-2 py-3.5 text-zinc-500 transition hover:text-zinc-800 dark:hover:text-zinc-200"
             >
               <LineChartIcon size={14} />
               Analytics
-            </button>
+            </button> */}
 
             <Compass size={15} className="text-cyan-500" />
           </div>

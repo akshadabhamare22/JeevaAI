@@ -9,23 +9,23 @@ export const STATUS_TABS = ["Pending", "Approved", "Rejected"];
 // ------------------------------------------------------------
 
 export const getLearningError = (error) => {
-  const response = error && error.response;
-  const data = response && response.data;
-  const detail = data && data.detail;
+    const response = error && error.response;
+    const data = response && response.data;
+    const detail = data && data.detail;
 
-  if (typeof detail === "string") return detail;
+    if (typeof detail === "string") return detail;
 
-  if (Array.isArray(detail)) {
-    return detail
-      .map((item) => (item && item.msg) || "Validation error")
-      .join(", ");
-  }
+    if (Array.isArray(detail)) {
+        return detail
+            .map((item) => (item && item.msg) || "Validation error")
+            .join(", ");
+    }
 
-  return (
-    (data && data.message) ||
-    (error && error.message) ||
-    "Something went wrong. Please try again."
-  );
+    return (
+        (data && data.message) ||
+        (error && error.message) ||
+        "Something went wrong. Please try again."
+    );
 };
 
 // ------------------------------------------------------------
@@ -33,62 +33,62 @@ export const getLearningError = (error) => {
 // ------------------------------------------------------------
 
 export const extractItems = (data) => {
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data?.items)) return data.items;
-  if (Array.isArray(data?.suggestions)) return data.suggestions;
-  if (Array.isArray(data?.sources)) return data.sources;
-  if (Array.isArray(data?.data)) return data.data;
-  if (Array.isArray(data?.data?.items)) return data.data.items;
-  return [];
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.items)) return data.items;
+    if (data && Array.isArray(data.suggestions)) return data.suggestions;
+    if (data && Array.isArray(data.sources)) return data.sources;
+    if (data && Array.isArray(data.data)) return data.data;
+    if (data && data.data && Array.isArray(data.data.items)) return data.data.items;
+    return [];
 };
 
 export const unwrap = (data) =>
-  data?.suggestion || data?.data?.suggestion || data?.data || data;
+    (data && data.suggestion) || (data && data.data && data.data.suggestion) || (data && data.data) || data;
 
 // The AI suggested answer: tolerate a few likely field names / nesting.
 export const getSuggestedAnswer = (suggestion) => {
-  const candidates = [
-    suggestion?.suggested_answer,
-    suggestion?.ai_suggested_answer,
-    suggestion?.suggestedAnswer,
-    suggestion?.proposed_answer,
-    suggestion?.suggestion?.suggested_answer,
-    suggestion?.suggestion?.answer,
-    suggestion?.suggested?.answer,
-  ];
+    const candidates = [
+        suggestion && suggestion.suggested_answer,
+        suggestion && suggestion.ai_suggested_answer,
+        suggestion && suggestion.suggestedAnswer,
+        suggestion && suggestion.proposed_answer,
+        suggestion && suggestion.suggestion && suggestion.suggestion.suggested_answer,
+        suggestion && suggestion.suggestion && suggestion.suggestion.answer,
+        suggestion && suggestion.suggested && suggestion.suggested.answer,
+    ];
 
-  const found = candidates.find(
-    (value) => typeof value === "string" && value.trim()
-  );
+    const found = candidates.find(
+        (value) => typeof value === "string" && value.trim()
+    );
 
-  return found || "";
+    return found || "";
 };
 
 export const getSuggestionId = (suggestion) =>
-  suggestion?.id || suggestion?.suggestion_id || "";
+    (suggestion && suggestion.id) || (suggestion && suggestion.suggestion_id) || "";
 
 export const toList = (value) => {
-  if (Array.isArray(value)) {
-    return value.map((item) => String(item ?? "")).filter(Boolean);
-  }
-
-  if (typeof value === "string" && value.trim()) {
-    try {
-      const parsed = JSON.parse(value);
-      if (Array.isArray(parsed)) {
-        return parsed.map((item) => String(item ?? "")).filter(Boolean);
-      }
-    } catch {
-      /* not JSON - fall through to line split */
+    if (Array.isArray(value)) {
+        return value.map((item) => String(item !== null && item !== undefined ? item : "")).filter(Boolean);
     }
 
-    return value
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-  }
+    if (typeof value === "string" && value.trim()) {
+        try {
+            const parsed = JSON.parse(value);
+            if (Array.isArray(parsed)) {
+                return parsed.map((item) => String(item !== null && item !== undefined ? item : "")).filter(Boolean);
+            }
+        } catch {
+            /* not JSON - fall through to line split */
+        }
 
-  return [];
+        return value
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean);
+    }
+
+    return [];
 };
 
 // ------------------------------------------------------------
@@ -96,28 +96,28 @@ export const toList = (value) => {
 // ------------------------------------------------------------
 
 export const normalizeStatus = (status) => {
-  const value = String(status || "").toLowerCase();
+    const value = String(status || "").toLowerCase();
 
-  if (value.includes("approv")) return "approved";
-  if (value.includes("reject")) return "rejected";
+    if (value.includes("approv")) return "approved";
+    if (value.includes("reject")) return "rejected";
 
-  return "pending";
+    return "pending";
 };
 
 export const statusBadgeClass = (status) => {
-  switch (normalizeStatus(status)) {
-    case "approved":
-      return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
-    case "rejected":
-      return "bg-red-500/10 text-red-600 dark:text-red-400";
-    default:
-      return "bg-amber-500/10 text-amber-600 dark:text-amber-400";
-  }
+    switch (normalizeStatus(status)) {
+        case "approved":
+            return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
+        case "rejected":
+            return "bg-red-500/10 text-red-600 dark:text-red-400";
+        default:
+            return "bg-amber-500/10 text-amber-600 dark:text-amber-400";
+    }
 };
 
 export const statusLabel = (status) => {
-  const value = normalizeStatus(status);
-  return value.charAt(0).toUpperCase() + value.slice(1);
+    const value = normalizeStatus(status);
+    return value.charAt(0).toUpperCase() + value.slice(1);
 };
 
 // ------------------------------------------------------------
@@ -125,104 +125,107 @@ export const statusLabel = (status) => {
 // ------------------------------------------------------------
 
 const normalizeType = (type) =>
-  String(type || "")
+    String(type || "")
     .toLowerCase()
     .trim()
     .replace(/[\s-]+/g, "_");
 
 export const typeLabel = (type) => {
-  const value = normalizeType(type);
-  if (!value) return "--";
+    const value = normalizeType(type);
+    if (!value) return "--";
 
-  return value
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+    return value
+        .split("_")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
 };
 
-// Only knowledge correction / knowledge gap can be approved into a KB.
+// Knowledge gap / knowledge correction / behavior improvement can be reviewed and approved.
 export const isKnowledgeEligible = (type) => {
-  const value = normalizeType(type);
-  if (!value) return true; // type not sent - let the backend decide
+    const value = normalizeType(type);
+    if (!value) return true; // type not sent - let the backend decide
 
-  return value === "knowledge_correction" || value === "knowledge_gap";
+    return (
+        value === "knowledge_correction" ||
+        value === "knowledge_gap" ||
+        value === "behavior_improvement"
+    );
 };
 
 export const isCorrectionType = (type) =>
-  normalizeType(type) === "knowledge_correction";
+    normalizeType(type) === "knowledge_correction";
 
 // ------------------------------------------------------------
 // KNOWLEDGE BASE / SOURCES
 // ------------------------------------------------------------
 
 export const isKbActive = (kb) => {
-  const value = String(kb?.status || "active").toLowerCase();
-  return !["inactive", "disabled", "deleted", "archived", "failed"].includes(
-    value
-  );
+    const value = String((kb && kb.status) || "active").toLowerCase();
+    return !["inactive", "disabled", "deleted", "archived", "failed"].includes(
+        value
+    );
 };
 
 export const getAssignedKbIds = (agent) => {
-  if (!agent) return [];
+    if (!agent) return [];
 
-  const kbObject =
-    agent.knowledge_base && typeof agent.knowledge_base === "object"
-      ? agent.knowledge_base
-      : {};
+    const kbObject =
+        agent.knowledge_base && typeof agent.knowledge_base === "object" ?
+        agent.knowledge_base : {};
 
-  const candidates = [
-    agent.knowledge_bases,
-    kbObject.knowledge_base_ids,
-    kbObject.knowledge_bases,
-    agent.knowledge_base_ids,
-    agent.knowledge_base_id,
-    typeof agent.knowledge_base === "string" ? agent.knowledge_base : null,
-  ];
+    const candidates = [
+        agent.knowledge_bases,
+        kbObject.knowledge_base_ids,
+        kbObject.knowledge_bases,
+        agent.knowledge_base_ids,
+        agent.knowledge_base_id,
+        typeof agent.knowledge_base === "string" ? agent.knowledge_base : null,
+    ];
 
-  const ids = [];
+    const ids = [];
 
-  candidates.forEach((candidate) => {
-    if (!candidate) return;
+    candidates.forEach((candidate) => {
+        if (!candidate) return;
 
-    const list = Array.isArray(candidate) ? candidate : [candidate];
+        const list = Array.isArray(candidate) ? candidate : [candidate];
 
-    list.forEach((item) => {
-      const id =
-        typeof item === "string"
-          ? item
-          : item?.id || item?.knowledge_base_id || item?.kb_id || "";
+        list.forEach((item) => {
+            const id =
+                typeof item === "string" ?
+                item :
+                (item && item.id) || (item && item.knowledge_base_id) || (item && item.kb_id) || "";
 
-      if (id) ids.push(String(id));
+            if (id) ids.push(String(id));
+        });
     });
-  });
 
-  return Array.from(new Set(ids));
+    return Array.from(new Set(ids));
 };
 
 export const getSourceName = (source) =>
-  source?.name ||
-  source?.title ||
-  source?.filename ||
-  source?.file_name ||
-  source?.url ||
-  source?.id ||
-  "Source";
+    (source && source.name) ||
+    (source && source.title) ||
+    (source && source.filename) ||
+    (source && source.file_name) ||
+    (source && source.url) ||
+    (source && source.id) ||
+    "Source";
 
 // "indexed" | "failed" | "processing"
 export const normalizeIndexStatus = (status) => {
-  const value = String(status || "").toLowerCase();
+    const value = String(status || "").toLowerCase();
 
-  if (
-    ["completed", "complete", "ready", "indexed", "active", "success"].includes(
-      value
-    )
-  ) {
-    return "indexed";
-  }
+    if (
+        ["completed", "complete", "ready", "indexed", "active", "success"].includes(
+            value
+        )
+    ) {
+        return "indexed";
+    }
 
-  if (["failed", "error", "errored"].includes(value)) return "failed";
+    if (["failed", "error", "errored"].includes(value)) return "failed";
 
-  return "processing";
+    return "processing";
 };
 
 // ------------------------------------------------------------
@@ -230,16 +233,77 @@ export const normalizeIndexStatus = (status) => {
 // ------------------------------------------------------------
 
 export const formatDateTime = (value) => {
-  if (!value) return "--";
+    if (!value) return "--";
 
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "--";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "--";
 
-  return date.toLocaleString(undefined, {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+    return date.toLocaleString(undefined, {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+};
+
+// ------------------------------------------------------------
+// REVIEW CATEGORY  (decided by the backend's AI analysis)
+//   knowledge -> Pending / Approved / Rejected tabs
+//                (knowledge gap, knowledge correction, behavior improvement)
+//   technical -> other issue types (history only)
+//   none      -> "No learning needed" (history only, never Pending)
+//   unknown   -> analysis result not available yet
+// ------------------------------------------------------------
+
+export const getItemType = (item) =>
+    (item && item.learning_type) ||
+    (item && item.analysis && item.analysis.learning_type) ||
+    (item && item.analysis_result && item.analysis_result.learning_type) ||
+    (item && item.type) ||
+    (item && item.category) ||
+    "";
+
+export const getCategory = (item) => {
+    const value = String(getItemType(item) || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[\s-]+/g, "_");
+
+    if (!value) {
+        if ((item && item.needs_learning === false) || (item && item.learning_needed === false)) {
+            return "none";
+        }
+        return "unknown";
+    }
+
+    if (
+        value === "knowledge_gap" ||
+        value === "knowledge_correction" ||
+        value === "behavior_improvement"
+    ) {
+        return "knowledge";
+    }
+
+    if (
+        value.includes("no_learning") ||
+        value.includes("not_needed") ||
+        value.includes("no_action") ||
+        value === "none" ||
+        value === "ok"
+    ) {
+        return "none";
+    }
+
+    // pronunciation / recognition / any other technical issue
+    return "technical";
+};
+
+export const categoryTypeLabel = (item) => {
+    const category = getCategory(item);
+
+    if (category === "none") return "No learning needed";
+    if (category === "unknown") return "Analyzing";
+
+    return typeLabel(getItemType(item));
 };

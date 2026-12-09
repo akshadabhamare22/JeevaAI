@@ -1,4 +1,6 @@
 
+
+
 // import React, { useState, useRef, useEffect } from "react";
 // import { NavLink, useNavigate } from "react-router-dom";
 // import { motion, AnimatePresence } from "framer-motion";
@@ -25,6 +27,7 @@
 //   ShieldCheck,
 //   History,
 //   Coins,
+//   Brain,
 //   X,
 // } from "lucide-react";
 
@@ -171,6 +174,13 @@
 //         icon: PhoneCall,
 //         path: "/calls",
 //         module: "calls",
+//         roles: ["admin"],
+//       },
+//       {
+//         label: "Self Learning",
+//         icon: Brain,
+//         path: "/self-learning",
+//         module: "self-learning",
 //         roles: ["admin"],
 //       },
 //       {
@@ -1201,7 +1211,6 @@
 //   );
 // }
 
-
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -1233,6 +1242,10 @@ import {
 } from "lucide-react";
 
 import ThemeToggle from "./ThemeToggle";
+
+// Same artwork the website navbar uses (src/assets)
+import LOGO_DROP from "../assets/water-drop.png";
+import LOGO_TREE from "../assets/JeevaTree.png";
 
 import {
   normalizeRole,
@@ -1762,6 +1775,99 @@ function MenuItem({
 }
 
 // ============================================================
+// SIDEBAR LOGO
+//
+// Water drop at rest. On hover / focus, or while a demo call
+// is live, it swirls into the water tree (same behaviour as
+// the website navbar logo).
+// ============================================================
+
+function SidebarLogo({ tree }) {
+  return (
+    <span
+      className="relative block h-10 w-10 shrink-0"
+      style={{ filter: "drop-shadow(0 0 8px rgba(0, 229, 255, 0.35))" }}
+      aria-hidden="true"
+    >
+      {/* Swirling water ring while it morphs */}
+      <motion.span
+        key={tree ? "to-tree" : "to-drop"}
+        initial={{
+          opacity: 0,
+          rotate: 0,
+          scale: tree ? 0.6 : 1.25,
+        }}
+        animate={{
+          opacity: [0, 1, 0],
+          rotate: tree ? 360 : -360,
+          scale: tree ? 1.25 : 0.6,
+        }}
+        transition={{ duration: 1.1, ease: "easeOut" }}
+        className="pointer-events-none absolute -inset-[3px] rounded-full"
+        style={{
+          background:
+            "conic-gradient(from 0deg, rgba(0,229,255,0) 0deg, rgba(0,229,255,0.6) 80deg, rgba(0,229,255,0) 180deg, rgba(120,200,255,0.5) 260deg, rgba(0,229,255,0) 360deg)",
+          WebkitMask:
+            "radial-gradient(circle, transparent 58%, #000 62%, #000 76%, transparent 80%)",
+          mask: "radial-gradient(circle, transparent 58%, #000 62%, #000 76%, transparent 80%)",
+        }}
+      />
+
+      {/* Water drop (rest) */}
+      <motion.span
+        className="absolute inset-0 block"
+        initial={false}
+        animate={
+          tree
+            ? { opacity: 0, rotate: 540, scale: 0.2, filter: "blur(6px)" }
+            : { opacity: 1, rotate: 0, scale: 1, filter: "blur(0px)" }
+        }
+        transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
+      >
+        <motion.img
+          src={LOGO_DROP}
+          alt=""
+          draggable={false}
+          className="block h-full w-full select-none object-contain"
+          animate={{ y: [0, -1.5, 0], scale: [1, 1.03, 1] }}
+          transition={{
+            duration: 4.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </motion.span>
+
+      {/* Water tree (hover / live call) */}
+      <motion.span
+        className="absolute inset-0 block"
+        initial={false}
+        animate={
+          tree
+            ? { opacity: 1, rotate: 0, scale: 1.12, filter: "blur(0px)" }
+            : { opacity: 0, rotate: -200, scale: 0.25, filter: "blur(6px)" }
+        }
+        transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
+      >
+        <motion.img
+          src={LOGO_TREE}
+          alt=""
+          draggable={false}
+          className="block h-full w-full select-none object-contain"
+          style={{ transformOrigin: "50% 90%" }}
+          animate={{ rotate: [-1.5, 1.5, -1.5] }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </motion.span>
+    </span>
+  );
+}
+
+// ============================================================
 // MAIN SIDEBAR COMPONENT
 //
 // Desktop (lg and up): fixed sidebar, collapsible.
@@ -1781,6 +1887,21 @@ export default function Sidebar({
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+
+  // Logo: drop at rest -> tree on hover / focus / live call
+  const [logoHover, setLogoHover] = useState(false);
+  const [callLive, setCallLive] = useState(false);
+
+  useEffect(() => {
+    const onCallState = (event) =>
+      setCallLive(!!(event.detail && event.detail.live));
+
+    window.addEventListener("jeeva-call-state", onCallState);
+
+    return () => {
+      window.removeEventListener("jeeva-call-state", onCallState);
+    };
+  }, []);
 
   const user = useCurrentUser();
 
@@ -1968,56 +2089,19 @@ export default function Sidebar({
             collapsed ? "justify-center" : "gap-2.5"
           }`}
         >
-          {/* Brand logo */}
+          {/* Brand logo: water drop <-> water tree */}
           <motion.div
-            whileHover={{ scale: 1.1, rotate: 6 }}
             whileTap={{ scale: 0.95 }}
-            transition={{
-              type: "spring",
-              stiffness: 400,
-              damping: 17,
-            }}
-            className="
-              relative flex h-9 w-9 shrink-0
-              items-center justify-center
-              overflow-hidden rounded-full
-              border border-orange-400/30
-              bg-zinc-100 dark:bg-[#17181c]
-            "
+            onMouseEnter={() => setLogoHover(true)}
+            onMouseLeave={() => setLogoHover(false)}
+            onFocus={() => setLogoHover(true)}
+            onBlur={() => setLogoHover(false)}
+            tabIndex={0}
+            role="img"
+            aria-label="JEEVA"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center outline-none"
           >
-            <img
-              src="/logo.svg"
-              alt="JEEVA"
-              className="h-full w-full object-cover"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-
-                if (event.currentTarget.nextElementSibling) {
-                  event.currentTarget.nextElementSibling.style.display =
-                    "flex";
-                }
-              }}
-            />
-
-            <span className="hidden h-full w-full items-center justify-center text-sm font-bold text-orange-400">
-              AG
-            </span>
-
-            <motion.span
-              animate={{
-                opacity: [0.6, 0, 0.6],
-                scale: [1, 1.4, 1],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="
-                pointer-events-none absolute inset-0
-                rounded-full border border-orange-400/50
-              "
-            />
+            <SidebarLogo tree={logoHover || callLive} />
           </motion.div>
 
           {/* Brand name */}

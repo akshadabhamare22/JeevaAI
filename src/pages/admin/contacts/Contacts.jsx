@@ -174,7 +174,7 @@ const Contacts = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <ThemeToggle />
+          
             <button
               onClick={handleRefresh}
               disabled={refreshing}
