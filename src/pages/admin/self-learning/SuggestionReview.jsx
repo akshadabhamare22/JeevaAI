@@ -1,3 +1,5 @@
+
+
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
@@ -10,6 +12,9 @@ import {
   Trash2,
   CheckCircle2,
   XCircle,
+  Star,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import config from "../../../config/Config";
@@ -39,9 +44,57 @@ import {
   unwrap,
 } from "./learningUtils";
 
-const MAX_ALTERNATIVES = 5;
+const MAX_ALTERNATIVES = 10;
+const ALT_PAGE_SIZE = 5;
 
 const headers = () => ({ Accept: "*/*", ...kbAuthHeaders() });
+
+// ------------------------------------------------------------
+// Customer feedback lookup. The backend may return the rating and the
+// description at the top level or nested, so search the object.
+// ------------------------------------------------------------
+
+const RATING_KEYS = ["rating", "stars", "star_rating", "feedback_rating"];
+const TEXT_KEYS = [
+  "feedback_text",
+  "user_feedback",
+  "customer_feedback",
+  "feedback_description",
+  "feedback_comment",
+  "feedback_message",
+  "comment",
+  "feedback",
+  "review",
+];
+
+const findFeedback = (source, depth = 0) => {
+  const found = { rating: 0, text: "" };
+  if (!source || typeof source !== "object" || depth > 3) return found;
+
+  for (const key of RATING_KEYS) {
+    const value = Number(source[key]);
+    if (!found.rating && value >= 1 && value <= 5) found.rating = value;
+  }
+
+  for (const key of TEXT_KEYS) {
+    const value = source[key];
+    if (!found.text && typeof value === "string" && value.trim()) {
+      found.text = value.trim();
+    }
+  }
+
+  Object.values(source).forEach((value) => {
+    if (found.rating && found.text) return;
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      const nested = findFeedback(value, depth + 1);
+      if (!found.rating) found.rating = nested.rating;
+      if (!found.text) found.text = nested.text;
+    }
+  });
+
+  return found;
+};
+
 
 // ============================================================
 // REVIEW ONE SUGGESTION
@@ -68,6 +121,7 @@ export default function SuggestionReview() {
   const [kbId, setKbId] = useState("");
   const [replaceSourceId, setReplaceSourceId] = useState("");
   const formReady = useRef(false);
+  const [altPage, setAltPage] = useState(0);
 
   // knowledge bases / sources
   const [kbOptions, setKbOptions] = useState([]);
@@ -267,10 +321,13 @@ export default function SuggestionReview() {
   const removeAlternative = (index) =>
     setAlternatives((list) => list.filter((_, i) => i !== index));
 
-  const addAlternative = () =>
+  const addAlternative = () => {
+    if (alternatives.length >= MAX_ALTERNATIVES) return;
     setAlternatives((list) =>
       list.length >= MAX_ALTERNATIVES ? list : [...list, ""]
     );
+    setAltPage(Math.floor(alternatives.length / ALT_PAGE_SIZE));
+  };
 
   // --------------------------------------------------
   // APPROVE
@@ -400,7 +457,22 @@ export default function SuggestionReview() {
   const input =
     "w-full rounded-lg border border-black/[0.08] bg-transparent text-[13px] outline-none placeholder:text-zinc-500 focus:border-cyan-500/50 dark:border-white/[0.08]";
 
-  const aiAlternatives = toList(suggestion.alternative_questions);
+  // customer feedback
+  const { rating: feedbackRating, text: feedbackText } =
+    findFeedback(suggestion);
+
+  // alternative questions pagination
+  const altTotalPages = Math.max(
+    1,
+    Math.ceil(alternatives.length / ALT_PAGE_SIZE)
+  );
+  const altCurrentPage = Math.min(altPage, altTotalPages - 1);
+  const altPageItems = alternatives
+    .map((item, index) => ({ item, index }))
+    .slice(
+      altCurrentPage * ALT_PAGE_SIZE,
+      altCurrentPage * ALT_PAGE_SIZE + ALT_PAGE_SIZE
+    );
   const approvedAlternatives = toList(
     suggestion.approved_alternative_questions
   );
@@ -473,6 +545,30 @@ export default function SuggestionReview() {
 
           <div className="space-y-5">
             <div className={card}>
+              <p className={label}>User Feedback</p>
+
+              {feedbackRating > 0 && (
+                <div className="mt-2 flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <Star
+                      key={value}
+                      size={16}
+                      className={
+                        value <= feedbackRating
+                          ? "fill-amber-400 text-amber-400"
+                          : "text-zinc-300 dark:text-zinc-600"
+                      }
+                    />
+                  ))}
+                </div>
+              )}
+
+              <p className="mt-2 whitespace-pre-wrap text-[13px] text-zinc-700 dark:text-zinc-300">
+                {feedbackText || (feedbackRating > 0 ? "" : "--")}
+              </p>
+            </div>
+
+            <div className={card}>
               <p className={label}>Original Question</p>
               <p className="mt-2 text-[14px] font-medium">
                 {suggestion.question || "--"}
@@ -498,20 +594,6 @@ export default function SuggestionReview() {
               <p className="mt-2 whitespace-pre-wrap text-[13px] text-zinc-700 dark:text-zinc-300">
                 {suggestion.reasoning || "--"}
               </p>
-            </div>
-
-            <div className={card}>
-              <p className={label}>Alternative Questions (AI)</p>
-
-              {aiAlternatives.length === 0 ? (
-                <p className="mt-2 text-[13px] text-zinc-500">--</p>
-              ) : (
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px]">
-                  {aiAlternatives.map((item, index) => (
-                    <li key={`${item}-${index}`}>{item}</li>
-                  ))}
-                </ul>
-              )}
             </div>
           </div>
 
@@ -604,7 +686,7 @@ export default function SuggestionReview() {
                     </p>
                   )}
 
-                  {alternatives.map((item, index) => (
+                  {altPageItems.map(({ item, index }) => (
                     <div key={index} className="flex items-center gap-2">
                       <input
                         value={item}
@@ -626,6 +708,40 @@ export default function SuggestionReview() {
                       </button>
                     </div>
                   ))}
+
+                  {alternatives.length > ALT_PAGE_SIZE && (
+                    <div className="flex items-center justify-between pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setAltPage(Math.max(0, altCurrentPage - 1))
+                        }
+                        disabled={altCurrentPage === 0}
+                        className="flex items-center gap-1 text-xs text-cyan-600 disabled:opacity-40 dark:text-cyan-400"
+                      >
+                        <ChevronLeft size={14} />
+                        Previous
+                      </button>
+
+                      <span className="text-xs text-zinc-500">
+                        Page {altCurrentPage + 1} of {altTotalPages}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setAltPage(
+                            Math.min(altTotalPages - 1, altCurrentPage + 1)
+                          )
+                        }
+                        disabled={altCurrentPage >= altTotalPages - 1}
+                        className="flex items-center gap-1 text-xs text-cyan-600 disabled:opacity-40 dark:text-cyan-400"
+                      >
+                        Next
+                        <ChevronRight size={14} />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* REPLACE SOURCE (corrections only) */}

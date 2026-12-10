@@ -46,7 +46,6 @@ api.interceptors.request.use(
 // ERROR HANDLER
 // --------------------------------------------------
 
-
 export const getCallsApiError = (error) => {
     var response = error && error.response;
     var data = response && response.data;
@@ -71,6 +70,33 @@ export const getCallsApiError = (error) => {
     );
 };
 
+// --------------------------------------------------
+// RECORDING URL RESOLVER
+// <audio src> axios vapart nahi, mhanun relative URL
+// browser page chya origin (localhost:5173) var jodto.
+// Ha helper relative URL la backend (BASE_URL) cha origin deto.
+// --------------------------------------------------
+
+export const resolveRecordingUrl = (url) => {
+    if (!url) return null;
+
+    // already absolute / protocol-relative / blob / data
+    if (/^(https?:)?\/\//i.test(url) || /^(blob|data):/i.test(url)) {
+        return url;
+    }
+
+    try {
+        // Backend server-absolute path deto (jase "/api/v1/recordings/...").
+        // Live la browser to page chya origin var jodto, mhanun fakt origin vapar,
+        // BASE_URL cha path (/api) jodu naka, nahitar /api/api hoto.
+        const origin = new URL(config.BASE_URL, window.location.origin).origin;
+        const path = url.startsWith("/") ? url : `/${url}`;
+
+        return `${origin}${path}`;
+    } catch (error) {
+        return url;
+    }
+};
 
 // --------------------------------------------------
 // CALLS API

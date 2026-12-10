@@ -1,4 +1,3 @@
-
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -17,9 +16,10 @@ import {
   XCircle,
   Play,
   Brain,
+  ClipboardList,
 } from "lucide-react";
 
-import callsApi, { getCallsApiError } from "./callsApi";
+import callsApi, { getCallsApiError, resolveRecordingUrl } from "./callsApi";
 
 // ============================================================
 // HELPERS
@@ -89,6 +89,74 @@ function InfoCard({ icon: Icon, label, value }) {
         {value || "--"}
       </p>
     </div>
+  );
+}
+
+// ============================================================
+// POST CALL EXTRACTION
+// ============================================================
+
+function PostCallExtraction({ data }) {
+  if (!data || typeof data !== "object") return null;
+
+  const entries = Object.entries(data);
+
+  if (entries.length === 0) return null;
+
+  const renderValue = (value) => {
+    if (value === null || value === undefined || value === "") {
+      return <span className="text-zinc-400">--</span>;
+    }
+
+    if (typeof value === "boolean") {
+      return (
+        <span
+          className={`inline-flex rounded-md px-2 py-0.5 text-xs font-semibold ${
+            value
+              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+              : "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400"
+          }`}
+        >
+          {value ? "Yes" : "No"}
+        </span>
+      );
+    }
+
+    if (typeof value === "object") {
+      return (
+        <span className="break-words font-mono text-xs">
+          {JSON.stringify(value)}
+        </span>
+      );
+    }
+
+    return <span className="break-words">{String(value)}</span>;
+  };
+
+  return (
+    <section className="rounded-2xl border border-black/[0.06] bg-white p-5 dark:border-white/[0.08] dark:bg-[#101012]">
+      <div className="mb-5 flex items-center justify-between">
+        <h3 className="text-sm font-semibold">
+          Post Call Extraction
+        </h3>
+
+        <ClipboardList size={17} className="text-zinc-400" />
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {entries.map(([key, value]) => (
+          <div key={key}>
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              {key.replace(/_/g, " ")}
+            </p>
+
+            <div className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+              {renderValue(value)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -214,6 +282,8 @@ export default function CallDetails() {
     call.caller_number ||
     "Unknown Caller";
 
+  const recordingSrc = resolveRecordingUrl(call.recording_url);
+
   return (
     <div className="min-h-screen bg-zinc-100 text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100">
       <main className="mx-auto max-w-[1600px] space-y-5 p-4 sm:p-6 lg:p-7">
@@ -256,7 +326,7 @@ export default function CallDetails() {
               Transcript
             </button>
 
-            <button
+            {/* <button
               onClick={handleAnalyze}
               disabled={analyzing || call.status === "in_progress"}
               className="flex h-9 items-center gap-2 rounded-lg bg-cyan-600 px-3 text-xs font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-50"
@@ -267,7 +337,7 @@ export default function CallDetails() {
                 <Brain size={14} />
               )}
               Analyze Call
-            </button>
+            </button> */}
           </div>
         </section>
 
@@ -428,6 +498,10 @@ export default function CallDetails() {
           </p>
         </section>
 
+        {/* POST CALL EXTRACTION */}
+
+        <PostCallExtraction data={call.post_call_extraction_result} />
+
         {/* RECORDING */}
 
         <section className="rounded-2xl border border-black/[0.06] bg-white p-5 dark:border-white/[0.08] dark:bg-[#101012]">
@@ -435,16 +509,16 @@ export default function CallDetails() {
             Call Recording
           </h3>
 
-          {call.recording_url ? (
+          {recordingSrc ? (
             <div className="space-y-3">
               <audio
                 controls
                 className="w-full"
-                src={call.recording_url}
+                src={recordingSrc}
               />
 
               <a
-                href={call.recording_url}
+                href={recordingSrc}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-medium text-cyan-600 hover:text-cyan-500 dark:text-cyan-400"
