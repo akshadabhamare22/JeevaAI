@@ -44,7 +44,7 @@ export default function DashboardPreviewSection() {
           </div>
           <div className="phone">
             <div className="scr">
-              <small>Incoming call</small><b>Aarav · Clinic desk</b>
+              <small>Incoming call</small><b>JeevaAI · Clinic desk</b>
               <WaveBars /><small>Agent is speaking…</small>
               <div className="end">End call</div>
             </div>
