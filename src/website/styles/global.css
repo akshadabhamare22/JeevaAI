@@ -105,10 +105,6 @@
 } */
 
 
-
-
-
-
 /* JeevaAI website – global (scoped to .ravan-site) */
 
 .ravan-site * {
@@ -152,7 +148,7 @@
 }
 
 .ravan-site .w {
-    max-width: 1160px;
+    max-width: 1250px;
     margin: auto;
     padding: 0 24px
 }

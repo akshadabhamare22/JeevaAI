@@ -7,7 +7,7 @@ export const heroStats = [
 ];
 
 export const demoLines = [
-    { who: 'a', text: 'Namaste! JeevaAI clinic, how can I help you today?' },
+    { who: 'a', text: 'Namaste! JeevaAI, how can I help you today?' },
     { who: 'u', text: 'Mujhe Thursday ko appointment chahiye, evening mein.' },
     { who: 'a', text: 'Sure. I have 4:30 PM open on Thursday. Shall I book it?' },
     { who: 'u', text: 'Haan, please. Mera insurance bhi chalega?' },
@@ -30,7 +30,7 @@ export const dashboard = {
     ],
     nav: ['Dashboard', 'Agents', 'Calls', 'Campaigns', 'Phone numbers', 'Billing'],
     rows: [
-        ['Priya S. · Inbound', 'Positive', '2m 04s', 'pp'],
+        ['JeevaAI. · Inbound', 'Positive', '2m 04s', 'pp'],
         ['Campaign: Renewals · Outbound', 'Positive', '1m 31s', 'pp'],
         ['Website widget · Web', 'Neutral', '0m 52s', 'nn']
     ],

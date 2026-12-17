@@ -12,7 +12,7 @@ export default function HeroSection() {
     <header className="hero" id="top">
       <Container>
         <div>
-          <h1 className="in">Build voice agents that <span>run your calls.</span></h1>
+          <h2 className="in">Build voice agents that <span>run your calls.</span></h2>
           <p className="lead in">JeevaAI is the voice AI platform for teams that need to answer, qualify and follow up on thousands of calls, in every language their customers speak.</p>
           <div className="cta in">
             <Button to={SIGNUP_PATH} variant="primary" icon={<ArrowRight size={18} />}>Get started</Button>
