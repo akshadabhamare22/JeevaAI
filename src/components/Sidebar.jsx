@@ -1234,6 +1234,7 @@ import {
   LogOut,
   UserRound,
   MessageSquare,
+  MessageCircle,
   ShieldCheck,
   History,
   Coins,
@@ -1411,6 +1412,7 @@ const navigationGroups = [
         module: "integrations",
         roles: ["admin"],
       },
+      { label: "WhatsApp", icon: MessageCircle, path: "/whatsapp", module: "integrations", roles: ["admin"] },
     ],
   },
 
