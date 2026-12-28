@@ -1,21 +1,42 @@
-/* JeevaAI website – hero (scoped to .ravan-site)
+/* ==========================================
+   JEEVA AI - HERO SECTION
+========================================== */
 
 .ravan-site .hero {
-    padding: 70px 0 90px;
+    --hbg: var(--bg);
     position: relative;
-    overflow: hidden
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: max(620px, 46vw);
+    padding: 56px 0;
+    background: var(--hbg);
+    color: var(--fg);
 }
+
+
+/* CONTENT */
 
 .ravan-site .hero .w {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    gap: 30px;
-    align-items: center
+    position: relative;
+    z-index: 2;
+    max-width: none;
+    padding: 0 4vw;
+    pointer-events: none;
 }
 
+.ravan-site .hero .copy {
+    max-width: 38vw;
+    pointer-events: auto;
+}
+
+
+/* HEADING */
+
 .ravan-site .hero h1 {
-    font-size: clamp(44px, 6.4vw, 84px);
-    font-weight: 800
+    font-size: clamp(34px, 3.4vw, 60px);
+    font-weight: 800;
+    color: var(--fg);
 }
 
 .ravan-site .hero h1 span {
@@ -23,178 +44,323 @@
     background: linear-gradient(90deg, var(--c), var(--e));
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent
+    color: transparent;
 }
 
+
+/* DESCRIPTION */
+
 .ravan-site .hero p.lead {
-    font-size: 20px
+    font-size: 18px;
+    color: var(--mut);
 }
+
+
+/* CTA */
 
 .ravan-site .cta {
     display: flex;
     gap: 14px;
     margin-top: 34px;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
+
+
+/* STATISTICS */
 
 .ravan-site .stats {
     display: flex;
-    gap: 40px;
-    margin-top: 54px;
-    flex-wrap: wrap
+    gap: 32px;
+    margin-top: 44px;
+    flex-wrap: wrap;
 }
 
 .ravan-site .stats b {
-    font: 800 38px var(--h);
-    display: block
-}
-
-.ravan-site .stats small {
-    color: var(--mut);
-    font-size: 14px
-}
-
-.ravan-site .orb {
-    position: relative;
-    aspect-ratio: 1;
-    max-width: 560px;
-    width: 100%;
-    margin: auto
-}
-
-.ravan-site .orb canvas {
-    width: 100%;
-    height: 100%
-}
-
-.ravan-site .chip {
-    position: absolute;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 500;
-    animation: rv-fl 6s ease-in-out infinite
-}
-
-.ravan-site .chip b {
-    color: var(--c)
-}
-
-.ravan-site .hero::before {
-    content: "";
-    position: absolute;
-    width: 560px;
-    height: 560px;
-    right: -140px;
-    top: -140px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--glow), transparent 65%);
-    animation: rv-au 9s ease-in-out infinite
-}
-
-.ravan-site .hero .w {
-    position: relative
-} */
-
-
-/* JeevaAI website – hero (scoped to .ravan-site) */
-
-.ravan-site .hero {
-    padding: 70px 0 56px;
-    position: relative;
-    overflow: hidden
-}
-
-.ravan-site .hero .w {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    gap: 30px;
-    align-items: center
-}
-
-.ravan-site .hero h1 {
-    font-size: clamp(44px, 6.4vw, 84px);
-    font-weight: 800
-}
-
-.ravan-site .hero h1 span {
+    font: 800 34px var(--h);
     display: block;
-    background: linear-gradient(90deg, var(--c), var(--e));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent
-}
-
-.ravan-site .hero p.lead {
-    font-size: 20px
-}
-
-.ravan-site .cta {
-    display: flex;
-    gap: 14px;
-    margin-top: 34px;
-    flex-wrap: wrap
-}
-
-.ravan-site .stats {
-    display: flex;
-    gap: 40px;
-    margin-top: 54px;
-    flex-wrap: wrap
-}
-
-.ravan-site .stats b {
-    font: 800 38px var(--h);
-    display: block
 }
 
 .ravan-site .stats small {
     color: var(--mut);
-    font-size: 14px
+    font-size: 14px;
 }
 
-.ravan-site .orb {
-    position: relative;
-    aspect-ratio: 1;
-    max-width: 560px;
-    width: 100%;
-    margin: auto
-}
 
-.ravan-site .orb canvas {
-    width: 90%;
-    height: 90%
-}
+/* ==========================================
+   ROBOT SCENE
+========================================== */
 
-.ravan-site .chip {
+.ravan-site .hero .scene {
     position: absolute;
-    padding: 8px 14px;
+    top: 50%;
+    bottom: auto;
+    right: 3vw;
+    width: 52%;
+    transform: translateY(-50%);
+    background: transparent;
+    overflow: visible;
+}
+
+.ravan-site .hero .scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1372 / 941;
+}
+
+
+/* ==========================================
+   ROBOT IMAGE SWITCHING
+========================================== */
+
+
+/* Default: LIGHT MODE */
+
+.ravan-site .hero .robot-image {
+    transition: opacity 0.3s ease;
+}
+
+.ravan-site .hero .robot-image-light {
+    display: inline;
+}
+
+.ravan-site .hero .robot-image-dark {
+    display: none;
+}
+
+
+/* DARK MODE: html.dark */
+
+html.dark .ravan-site .hero .robot-image-light,
+body.dark .ravan-site .hero .robot-image-light,
+.dark .ravan-site .hero .robot-image-light,
+.ravan-site.dark .hero .robot-image-light {
+    display: none;
+}
+
+html.dark .ravan-site .hero .robot-image-dark,
+body.dark .ravan-site .hero .robot-image-dark,
+.dark .ravan-site .hero .robot-image-dark,
+.ravan-site.dark .hero .robot-image-dark {
+    display: inline;
+}
+
+
+/* ==========================================
+   ROBOT ANIMATIONS
+========================================== */
+
+.ravan-site .hero .mouth {
+    fill: #22d3ee;
+    filter: drop-shadow(0 0 7px #22d3ee);
+}
+
+.ravan-site .hero .speech path {
+    fill: none;
+    stroke: #22d3ee;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.ravan-site .hero .ring {
+    fill: none;
+    stroke: #22d3ee;
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rv-ring 2.4s ease-out infinite;
+}
+
+.ravan-site .hero .ring.late {
+    animation-delay: -1.2s;
+}
+
+.ravan-site .hero .live {
+    fill: #2dff9a;
+    animation: rv-live 1.2s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   VOICE BUTTON
+========================================== */
+
+.ravan-site .hero .voice-btn {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    z-index: 3;
+    padding: 10px 18px;
     border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    border: 1px solid #22d3ee;
+    background: rgba(7, 8, 11, .8);
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   LANGUAGE SELECTOR
+========================================== */
+
+.ravan-site .hero .robot-language {
+    position: absolute;
+    right: 24px;
+    bottom: 76px;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.ravan-site .hero .robot-language button {
+    padding: 8px 15px;
+    border-radius: 30px;
+    border: 1px solid rgba(34, 211, 238, .5);
+    background: rgba(10, 20, 30, .85);
+    color: #fff;
     font-size: 13px;
-    font-weight: 500;
-    animation: rv-fl 6s ease-in-out infinite
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
 }
 
-.ravan-site .chip b {
-    color: var(--c)
+.ravan-site .hero .robot-language button:hover,
+.ravan-site .hero .robot-language button.active {
+    background: #0891b2;
+    border-color: #22d3ee;
+    color: #fff;
 }
 
-.ravan-site .hero::before {
+
+/* ==========================================
+   KEYFRAMES
+========================================== */
+
+@keyframes rv-ring {
+    from {
+        transform: scale(.8);
+        opacity: .8;
+    }
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+@keyframes rv-live {
+    50% {
+        opacity: .25;
+    }
+}
+
+
+/* ==========================================
+   LIGHT MODE
+========================================== */
+
+.ravan-site:not(.dark) .hero .scene {
+    filter: none;
+}
+
+.ravan-site:not(.dark) .hero .scene svg {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    mix-blend-mode: normal;
+    filter: none;
+}
+
+.ravan-site:not(.dark) .hero .scene::before {
     content: "";
     position: absolute;
-    width: 560px;
-    height: 560px;
-    right: -140px;
-    top: -140px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--glow), transparent 65%);
-    animation: rv-au 9s ease-in-out infinite
+    inset: 10%;
+    background: radial-gradient( ellipse, rgba(34, 211, 238, .12), transparent 70%);
+    filter: blur(65px);
+    pointer-events: none;
+    z-index: -1;
 }
 
-.ravan-site .hero .w {
-    position: relative
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+.dark .ravan-site .hero {
+    --hbg: var(--bg);
+}
+
+.dark .ravan-site .hero .scene {
+    top: 50%;
+    right: 0;
+    width: 60%;
+}
+
+.dark .ravan-site .hero .scene svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1372 / 941;
+    border-radius: 0;
+    box-shadow: none;
+    mix-blend-mode: lighten;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+
+/* ==========================================
+   TABLET & MOBILE
+========================================== */
+
+@media (max-width: 1023px) {
+    .ravan-site .hero {
+        flex-direction: column;
+        min-height: 0;
+        padding: 48px 0 0;
+    }
+    .ravan-site .hero .w {
+        padding: 0 24px;
+    }
+    .ravan-site .hero .copy {
+        max-width: 100%;
+    }
+    .ravan-site .hero .scene,
+    .dark .ravan-site .hero .scene {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        right: auto;
+        width: 100%;
+        transform: none;
+        margin-top: 30px;
+        padding: 0 16px 60px;
+        aspect-ratio: 1202 / 851;
+    }
+    .ravan-site .hero .scene svg,
+    .dark .ravan-site .hero .scene svg {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1202 / 851;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .ravan-site .hero .robot-language {
+        right: 20px;
+        bottom: 72px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .ravan-site .hero .ring,
+    .ravan-site .hero .live {
+        animation: none;
+    }
 }

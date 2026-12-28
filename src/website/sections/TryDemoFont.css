@@ -1,0 +1,76 @@
+/* src/website/sections/TryDemoFont.css
+   Card sarkha cursive font purna Try Demo section la */
+
+
+/* Kalam: Hindi / Marathi (Devanagari) text sathi */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Kalam:wght@400;700&display=swap');
+.ravan-site .tdm,
+.ravan-site .tdm * {
+    font-family: "Dancing Script", "Kalam", cursive !important;
+}
+
+
+/* Cursive madhe uppercase ani jast letter-spacing changla disat nahi */
+
+.ravan-site .tdm .tdm-eyebrow,
+.ravan-site .tdm .tdm-lang label,
+.ravan-site .tdm .tdm-lang select,
+.ravan-site .tdm .tdm-line b,
+.ravan-site .tdm .tdm-snd,
+.ravan-site .tdm .tdm-end,
+.ravan-site .tdm .tdm-live,
+.ravan-site .tdm .tdm-timer,
+.ravan-site .tdm .tdm-cta .btn {
+    text-transform: none;
+    letter-spacing: 0.3px;
+    font-weight: 700;
+}
+
+
+/* Cursive font lahan disto, mhanun size vadhavli */
+
+.ravan-site .tdm .tdm-eyebrow {
+    font-size: 36px;
+}
+
+.ravan-site .tdm .tdm-h {
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
+}
+
+.ravan-site .tdm .tdm-sub {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.ravan-site .tdm .tdm-lang label {
+    font-size: 22px;
+}
+
+.ravan-site .tdm .tdm-lang select {
+    font-size: 19px;
+}
+
+.ravan-site .tdm .tdm-timer,
+.ravan-site .tdm .tdm-live {
+    font-size: 18px;
+}
+
+.ravan-site .tdm .tdm-line {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ravan-site .tdm .tdm-line b {
+    font-size: 16px;
+}
+
+.ravan-site .tdm .tdm-hint,
+.ravan-site .tdm .tdm-snd,
+.ravan-site .tdm .tdm-end,
+.ravan-site .tdm .tdm-cta .btn {
+    font-size: 18px;
+}
