@@ -451,7 +451,7 @@
 }
 
 .ravan-site .tdm .tdm-version {
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 700;
     text-transform: none;
 }
@@ -818,4 +818,36 @@
         transform: none;
         transition: none;
     }
+}
+
+
+/* Section text matches the main headline and intro text (cards are not affected) */
+
+.ravan-site .tdm .tdm-h,
+.ravan-site .tdm .tdm-h em {
+    font-family: var(--h) !important;
+    font-style: normal !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.05;
+}
+
+.ravan-site .tdm .tdm-eyebrow {
+    font-family: var(--h) !important;
+    font-style: normal !important;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ravan-site .tdm .tdm-sub,
+.ravan-site .tdm .tdm-lang label,
+.ravan-site .tdm .tdm-lang select,
+.ravan-site .tdm .tdm-lang option {
+    font-family: var(--h) !important;
+    font-style: normal !important;
+    letter-spacing: normal;
+}
+
+.ravan-site .tdm .tdm-sub {
+    font-weight: 400;
 }
