@@ -129,7 +129,7 @@
 }
 
 
-/* DARK MODE: html.dark */
+/* DARK MODE */
 
 html.dark .ravan-site .hero .robot-image-light,
 body.dark .ravan-site .hero .robot-image-light,
@@ -147,12 +147,15 @@ body.dark .ravan-site .hero .robot-image-dark,
 
 
 /* ==========================================
-   ROBOT ANIMATIONS
+   ROBOT ANIMATIONS (BASE / IDLE)
 ========================================== */
 
 .ravan-site .hero .mouth {
     fill: #22d3ee;
     filter: drop-shadow(0 0 7px #22d3ee);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: none;
 }
 
 .ravan-site .hero .speech path {
@@ -160,6 +163,10 @@ body.dark .ravan-site .hero .robot-image-dark,
     stroke: #22d3ee;
     stroke-width: 4;
     stroke-linecap: round;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: none;
 }
 
 .ravan-site .hero .ring {
@@ -178,6 +185,28 @@ body.dark .ravan-site .hero .robot-image-dark,
 .ravan-site .hero .live {
     fill: #2dff9a;
     animation: rv-live 1.2s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   ROBOT SPEAKING ANIMATION (ONLY WHEN ACTIVE)
+========================================== */
+
+.ravan-site .hero .scene.speaking .mouth {
+    animation: rv-mouth 0.38s ease-in-out infinite;
+}
+
+.ravan-site .hero .scene.speaking .speech path {
+    opacity: 1;
+    animation: rv-speech 0.9s ease-in-out infinite;
+}
+
+.ravan-site .hero .scene.speaking .speech path:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.ravan-site .hero .scene.speaking .speech path:nth-child(3) {
+    animation-delay: 0.3s;
 }
 
 
@@ -252,6 +281,28 @@ body.dark .ravan-site .hero .robot-image-dark,
 @keyframes rv-live {
     50% {
         opacity: .25;
+    }
+}
+
+@keyframes rv-mouth {
+    0%,
+    100% {
+        transform: scaleY(0.55);
+    }
+    50% {
+        transform: scaleY(1.15);
+    }
+}
+
+@keyframes rv-speech {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.94);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
     }
 }
 
@@ -360,7 +411,9 @@ body.dark .ravan-site .hero .robot-image-dark,
 
 @media (prefers-reduced-motion: reduce) {
     .ravan-site .hero .ring,
-    .ravan-site .hero .live {
+    .ravan-site .hero .live,
+    .ravan-site .hero .scene.speaking .mouth,
+    .ravan-site .hero .scene.speaking .speech path {
         animation: none;
     }
 }

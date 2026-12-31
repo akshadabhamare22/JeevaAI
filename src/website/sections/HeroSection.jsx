@@ -75,8 +75,6 @@
 //   );
 // }
 
-
-
 import { ArrowRight, Play } from 'lucide-react';
 import Container from '../components/layout/Container';
 import Button from '../components/common/Button';
