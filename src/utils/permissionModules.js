@@ -1,3 +1,7 @@
+// // 8-12-2026
+
+
+
 // // ============================================================
 // // RAVAN AI - ROLE-BASED ACCESS CONTROL (FRONTEND)
 // // File: src/utils/permissionModules.js
@@ -107,6 +111,7 @@
 //         // Contact and call management
 //         "contacts",
 //         "calls",
+//         "self-learning",
 
 //         // Communication channels
 //         "phone-numbers",
@@ -311,8 +316,6 @@
 
 
 
-
-
 // 8-12-2026
 
 
@@ -398,6 +401,9 @@ export const ROLE_MODULES = {
 
         // Account
         "profile",
+
+        //Live Demo
+        "demo-leads",
     ],
 
 

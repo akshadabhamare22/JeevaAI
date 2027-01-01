@@ -725,6 +725,9 @@
 
 // export default App;
 
+
+
+
 import React, { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 
@@ -747,6 +750,7 @@ import Credits from "./pages/superadmin/credits/Credits";
 import Transactions from "./pages/superadmin/transactions/Transactions";
 import Analytics from "./pages/superadmin/analytics/Analytics";
 import AuditLogs from "./pages/superadmin/audit-logs/AuditLogs";
+import LiveDemos from "./pages/superadmin/LiveDemo/LiveDemos";
 
 // ADMIN MODULES
 import Agents from "./pages/admin/agents/Agents";
@@ -769,6 +773,7 @@ import Settings from "./pages/admin/settings/Settings";
 import SplashScreen from "./pages/SplashScreen";
 import { ROLES, normalizeRole, getRoleHome } from "./utils/permissionModules";
 import "./App.css";
+// import LiveDemos from "./pages/superadmin/LiveDemo/LiveDemos";
 
 // Public marketing website (code-split: only downloaded by visitors of "/")
 const LandingPage = lazy(() => import("./website/LandingPage"));
@@ -870,6 +875,7 @@ function App() {
           <Route path="/superadmin/dashboard" element={guard([ROLES.SUPERADMIN], <SuperadminDashboard />)} />
           <Route path="/superadmin/organizations" element={guard([ROLES.SUPERADMIN], <Organization />)} />
           <Route path="/superadmin/users" element={guard([ROLES.SUPERADMIN], <Users />)} />
+          <Route path="/superadmin/live-demos" element={guard([ROLES.SUPERADMIN], <LiveDemos />)}/>
           <Route path="/superadmin/credits" element={guard([ROLES.SUPERADMIN], <Credits />)} />
           <Route path="/superadmin/transactions" element={guard([ROLES.SUPERADMIN], <Transactions />)} />
           <Route path="/superadmin/analytics" element={guard([ROLES.SUPERADMIN], <Analytics />)} />

@@ -851,3 +851,300 @@
 .ravan-site .tdm .tdm-sub {
     font-weight: 400;
 }
+
+/* ---------- Live demo contact form modal ---------- */
+
+.tdm-lead-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(1, 5, 13, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: tdm-lead-fade-in 180ms ease-out both;
+}
+
+.tdm-lead-modal {
+    position: relative;
+    width: min(100%, 460px);
+    padding: 36px;
+    border: 1px solid rgba(0, 229, 255, 0.34);
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(0, 229, 255, 0.13), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(102, 58, 220, 0.14), transparent 45%),
+        #080d18;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.7), 0 0 45px rgba(0, 229, 255, 0.09);
+    color: #f6fbff;
+    text-align: left;
+    font-family: var(--b, 'DM Sans'), sans-serif;
+}
+
+.tdm-lead-close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(166, 190, 220, 0.17);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.045);
+    color: #b8c6d9;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.tdm-lead-close:hover {
+    border-color: rgba(0, 229, 255, 0.48);
+    background: rgba(0, 229, 255, 0.1);
+    color: #ffffff;
+}
+
+.tdm-lead-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #00e5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+}
+
+.tdm-lead-modal h2 {
+    margin: 0 34px 9px 0;
+    color: #f7fbff;
+    font-size: clamp(24px, 5vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+}
+
+.tdm-lead-copy {
+    margin: 0 0 25px;
+    color: #9eacc1;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.tdm-lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tdm-lead-form label {
+    margin-top: 5px;
+    color: #d8e4f1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tdm-lead-form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid rgba(139, 165, 198, 0.24);
+    border-radius: 11px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.045);
+    color: #f7fbff;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.tdm-lead-form input::placeholder {
+    color: #65748a;
+}
+
+.tdm-lead-form input:focus {
+    border-color: rgba(0, 229, 255, 0.75);
+    background: rgba(0, 229, 255, 0.045);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+}
+
+.tdm-lead-note {
+    margin: 8px 0 9px;
+    color: #75859b;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.tdm-lead-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.tdm-lead-cancel,
+.tdm-lead-submit {
+    min-height: 44px;
+    padding: 0 17px;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.tdm-lead-cancel {
+    border: 1px solid rgba(151, 174, 204, 0.28);
+    background: transparent;
+    color: #c0ccdc;
+}
+
+.tdm-lead-cancel:hover {
+    border-color: rgba(151, 174, 204, 0.55);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.tdm-lead-submit {
+    border: 1px solid #22d5ec;
+    background: linear-gradient(105deg, #08bcd8, #28d7e8);
+    color: #03131b;
+    box-shadow: 0 8px 24px rgba(0, 207, 232, 0.17);
+}
+
+.tdm-lead-submit:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(105deg, #20d1e9, #55e6f0);
+}
+
+.tdm-lead-submit span {
+    margin-left: 5px;
+    font-size: 16px;
+}
+
+@keyframes tdm-lead-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 520px) {
+    .tdm-lead-modal {
+        padding: 30px 22px 24px;
+        border-radius: 19px;
+    }
+
+    .tdm-lead-actions {
+        flex-direction: column-reverse;
+    }
+
+    .tdm-lead-cancel,
+    .tdm-lead-submit {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tdm-lead-backdrop,
+    .tdm-lead-modal * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================================
+   LIVE DEMO MODAL — FOLLOW THE GLOBAL JEEVAAI THEME
+   The website ThemeToggle adds/removes `dark` on <html>.
+   The modal is rendered through a portal under <body>, so these
+   html-level selectors make it follow that same global switch.
+   ============================================================ */
+
+/* Light theme: html has no .dark class */
+html:not(.dark) .tdm-lead-backdrop {
+    background: rgba(15, 23, 42, 0.38);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+}
+
+html:not(.dark) .tdm-lead-modal {
+    color-scheme: light;
+    border-color: rgba(8, 145, 178, 0.28);
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(8, 145, 178, 0.10), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(124, 92, 255, 0.07), transparent 45%),
+        #ffffff;
+    box-shadow:
+        0 24px 75px rgba(15, 23, 42, 0.22),
+        0 0 35px rgba(8, 145, 178, 0.07);
+    color: #101827;
+}
+
+html:not(.dark) .tdm-lead-close {
+    border-color: rgba(71, 85, 105, 0.20);
+    background: rgba(15, 23, 42, 0.045);
+    color: #475569;
+}
+
+html:not(.dark) .tdm-lead-close:hover {
+    border-color: rgba(8, 145, 178, 0.45);
+    background: rgba(8, 145, 178, 0.09);
+    color: #0f172a;
+}
+
+html:not(.dark) .tdm-lead-eyebrow {
+    color: #0785a3;
+}
+
+html:not(.dark) .tdm-lead-modal h2 {
+    color: #101827;
+}
+
+html:not(.dark) .tdm-lead-copy {
+    color: #586579;
+}
+
+html:not(.dark) .tdm-lead-form label {
+    color: #263449;
+}
+
+html:not(.dark) .tdm-lead-form input {
+    border-color: rgba(71, 85, 105, 0.22);
+    background: rgba(248, 250, 252, 0.92);
+    color: #101827;
+}
+
+html:not(.dark) .tdm-lead-form input::placeholder {
+    color: #8994a5;
+}
+
+html:not(.dark) .tdm-lead-form input:focus {
+    border-color: rgba(8, 145, 178, 0.72);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+html:not(.dark) .tdm-lead-note {
+    color: #69778b;
+}
+
+html:not(.dark) .tdm-lead-cancel {
+    border-color: rgba(71, 85, 105, 0.25);
+    background: rgba(255, 255, 255, 0.8);
+    color: #334155;
+}
+
+html:not(.dark) .tdm-lead-cancel:hover {
+    border-color: rgba(71, 85, 105, 0.42);
+    background: #f1f5f9;
+}
+
+/* Dark theme: html has the global .dark class */
+html.dark .tdm-lead-backdrop {
+    background: rgba(1, 5, 13, 0.82);
+}
+
+html.dark .tdm-lead-modal {
+    color-scheme: dark;
+    color: #f6fbff;
+}
